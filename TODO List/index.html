@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>TODO List</title>
+    <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #000;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 50px 20px;
+    }
+
+    #app {
+        width: 100%;
+        max-width: 700px;
+        padding: 30px;
+        background-color: #111;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: #ffffff;
+    }
+
+    #itemInput {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        outline: none;
+        background-color: #222;
+        color: #fff;
+    }
+
+    #addButton {
+        width: 100%;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-bottom: 20px;
+        transition: background-color 0.3s;
+    }
+
+    #addButton:hover {
+        background-color: #45a049;
+    }
+
+    #items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    #items > div {
+        background-color: #222;
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        animation: fadeIn 0.3s ease-in-out;
+        border: 1px solid #333;
+    }
+
+    p {
+        margin: 0;
+        font-size: 14px;
+        margin-right: 10px;
+        word-break: break-word;
+    }
+
+    button {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    button:hover {
+        background-color: #c0392b;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+        #items {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        #items > div {
+            width: 100%;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+    <h1>TODO List</h1>
+    <h2>Items</h2>
+    <div id="items"></div>
+    <input id="itemInput" type="text" placeholder="Add an item" />
+    <button onclick="addItem()">Add Item</button>
+    <script src="code.js"></script>
+</body>
+
+</html>
